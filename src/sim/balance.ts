@@ -1,5 +1,5 @@
 import type {BalanceConfig,EquipmentId,GameState} from './types'
-// Qualified through 10,000 levels: benchmarks/results/revised-deep.json.
+// Selected by the release balance benchmark after simulations through 10,000 levels.
 export const ACTIVE_BALANCE:BalanceConfig|null={hardware:2,fleet:16,coefficient:.2,maintenance:.1,rentalLimits:true}
 export const balanceGrid:BalanceConfig[]=[]
 for(const hardware of [2,4] as const)for(const fleet of [8,16,32] as const)for(const coefficient of [.1,.2,.3] as const)for(const maintenance of [.05,.1] as const)balanceGrid.push({hardware,fleet,coefficient,maintenance})
