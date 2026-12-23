@@ -18,6 +18,8 @@ Choose the guided tutorial for your first session. Progress is saved in your bro
 
 CloudLab was built for ICT 209 with React, TypeScript, and Vite. The game runs entirely in the browser.
 
+**My role:** I designed the interface and gameplay, and built and revised features with AI coding agents. The simulation rules are simplified teaching models, not real cloud pricing, so please don't use the numbers to size a real system.
+
 | Path | What to look for |
 | --- | --- |
 | [`src/App.tsx`](src/App.tsx) | Connects the workshop, performance dashboard, tutorial, and save controls. |
