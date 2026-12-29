@@ -1,30 +1,51 @@
 # CloudLab
 
-[**Play CloudLab on GitHub Pages**](https://soksan0.github.io/cloudlab/)
+**[Play it in your browser](https://soksan0.github.io/cloudlab/)**
 
-CloudLab is a browser game about keeping a growing online service running. Start with one server, read the performance monitor, and spend your earnings on the resource that is holding you back. As traffic grows, decide when to upgrade hardware, add servers, or rent cloud and GPU capacity.
+Most people learn cloud infrastructure from diagrams and definitions. It only clicks when you see a busy service slow down and have to decide what to fix with a limited budget. CloudLab is a small game that lets you practise exactly that.
 
 ![CloudLab workshop with the server, performance monitor, and CPU upgrade panel](docs/workshop.webp)
 
-## What you’ll learn
+## The problem it tackles
 
-- **Find bottlenecks.** Compare incoming traffic with the requests your service can handle. CPU, memory, storage, and network capacity can each limit throughput.
-- **Make trade-offs.** Load balancing spreads requests, while autoscaling adds rental capacity and operating costs. The finance panel shows whether the extra capacity pays for itself.
-- **Respond to incidents.** Use the live dashboard to diagnose traffic spikes and recover while keeping the company solvent.
+When a website gets slow, the hard part is working out *why*. Is the processor maxed out? Is memory full? Is the network the limit? And is buying more capacity even worth the money? Students rarely get to make those calls before they're on the job.
 
-Choose the guided tutorial for your first session. Progress is saved in your browser, and the Save menu can export a backup. Prices, workloads, and service rates are simplified for gameplay.
+## How you play
 
-## Inside the project
+You start with one server and a trickle of visitors. Watch the monitor, spot what is holding the service back, and spend your earnings on the fix. As traffic grows you decide when to upgrade hardware, add more servers, or rent cloud and GPU capacity, while keeping the company out of debt.
 
-CloudLab was built for ICT 209 with React, TypeScript, and Vite. The game runs entirely in the browser.
+Along the way you practise three things:
 
-**My role:** I designed the interface and gameplay, and built and revised features with AI coding agents. The simulation rules are simplified teaching models, not real cloud pricing, so please don't use the numbers to size a real system.
+- **Finding the bottleneck.** Processor, memory, storage and network can each be the thing that limits you.
+- **Weighing cost against capacity.** Load balancing and autoscaling help, but they cost money. The finance panel shows whether it pays off.
+- **Handling incidents.** Traffic spikes happen. Use the dashboard to work out what broke and recover.
 
-| Path | What to look for |
+New players can start with the guided tutorial. Progress saves in your browser, and you can export a backup.
+
+## Good to know
+
+Prices, workloads and speeds are simplified so the game is playable. They are teaching numbers, not real cloud pricing, so please don't use them to size a real system.
+
+## Background
+
+I made CloudLab for my ICT 209 course at the American University of Phnom Penh. I designed the gameplay and interface and decided how the simulation should behave, and I used AI coding tools to help write the code.
+
+## For developers
+
+Built with React, TypeScript and Vite. Everything runs in the browser.
+
+```bash
+npm ci
+npm run dev      # local game
+npm test         # unit tests (Vitest)
+npm run test:e2e # browser tests (Playwright)
+```
+
+| Folder | What's inside |
 | --- | --- |
-| [`src/App.tsx`](src/App.tsx) | Connects the workshop, performance dashboard, tutorial, and save controls. |
-| [`src/sim/`](src/sim/) | Models workloads, infrastructure capacity, finances, incidents, and progression. |
-| [`e2e/`](e2e/) | Playwright scenarios for gameplay, saves, and desktop layouts across browsers. |
-| [`benchmarks/`](benchmarks/) | Scripts for comparing economy configurations and recording automated play sessions. |
+| `src/sim/` | The simulation: traffic, capacity, money, incidents, progression |
+| `src/` | The game screens, tutorial and save controls |
+| `e2e/` | Browser tests for gameplay, saves and layouts |
+| `benchmarks/` | Scripts for balancing the in-game economy |
 
-GitHub Actions runs the Vitest suite and builds the site before deploying to Pages.
+GitHub Actions runs the tests and publishes the game to GitHub Pages when `main` changes.
